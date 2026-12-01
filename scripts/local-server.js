@@ -1,5 +1,5 @@
 /**
- * Servidor local: estáticos + la misma única función catch-all de Vercel.
+ * Servidor local: estáticos + el mismo gateway único de Vercel (api/index.js).
  */
 require('dotenv').config({ path: require('path').join(__dirname, '..', '.env.local') });
 const http = require('http');
@@ -9,7 +9,7 @@ const { URL } = require('url');
 
 const ROOT = path.join(__dirname, '..');
 const PORT = process.env.PORT || 3000;
-const apiHandler = require('../api/[...path].js');
+const apiHandler = require('../api/index.js');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -28,11 +28,16 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
       const parts = url.pathname.replace(/^\/api\/?/, '').split('/').filter(Boolean);
-      req.query = { path: parts.length === 1 ? parts[0] : parts };
+      req.query = {};
+      if (parts.length) req.query.path = parts.join('/');
       url.searchParams.forEach((v, k) => {
-        req.query[k] = v;
+        if (k !== 'path') req.query[k] = v;
       });
-      req.url = url.pathname + url.search;
+      // Simula rewrite de vercel.json
+      req.url = '/api' + (parts.length ? '?path=' + encodeURIComponent(parts.join('/')) : '') +
+        (url.search ? (parts.length ? '&' : '?') + url.search.slice(1) : '');
+      // Conserva path original en cabecera (como en Vercel)
+      req.headers['x-forwarded-uri'] = url.pathname + url.search;
       return apiHandler(req, res);
     }
 
@@ -63,5 +68,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`NEXUS Store local en http://localhost:${PORT}`);
-  console.log('API unificada: 1 función catch-all (compatible Vercel Hobby)');
+  console.log('Gateway: api/index.js (1 Serverless Function)');
 });

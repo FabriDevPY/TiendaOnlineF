@@ -11,7 +11,9 @@
     "passwords": "node scripts/update-plain-passwords.js",
     "analyze-db": "node scripts/analyze-db.js",
     "smoke": "node scripts/smoke-test.js",
-    "start": "node scripts/local-server.js"
+    "verify:functions": "node scripts/verify-vercel-functions.js",
+    "start": "node scripts/local-server.js",
+    "predev": "node scripts/verify-vercel-functions.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

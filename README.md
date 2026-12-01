@@ -5,8 +5,9 @@ Tienda web de zapatos conectada a **Neon PostgreSQL** y lista para desplegar en 
 ## Stack
 
 - Frontend: HTML + Bootstrap + `js/api.js`
-- Backend: **1** Serverless Function catch-all (`api/[...path].js`) compatible con Vercel Hobby (máx. 12)
-- Lógica de endpoints en `handlers/` (no genera funciones extra)
+- Backend: **1** Serverless Function (`api/index.js`) + rewrites en `vercel.json`
+- Compatible con Vercel Hobby (máx. 12 funciones). Verificar: `npm run verify:functions`
+- Lógica de endpoints en `handlers/` (fuera de `/api`, no genera funciones)
 - Base de datos: Neon PostgreSQL (`DATABASE_URL`)
 
 ## Variables de entorno
