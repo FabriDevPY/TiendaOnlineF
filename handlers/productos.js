@@ -1,6 +1,6 @@
-const { query } = require('../../lib/db');
-const { requireAdmin } = require('../../lib/auth');
-const { sendJson, sendError, readJson, handleOptions } = require('../../lib/http');
+const { query } = require('../lib/db');
+const { requireAdmin } = require('../lib/auth');
+const { sendJson, sendError, readJson, handleOptions } = require('../lib/http');
 
 function mapProducto(row) {
   return {

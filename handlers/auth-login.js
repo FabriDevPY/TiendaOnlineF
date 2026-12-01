@@ -1,6 +1,6 @@
-const { query } = require('../../lib/db');
-const { signToken, isAdminUser } = require('../../lib/auth');
-const { sendJson, sendError, readJson, handleOptions } = require('../../lib/http');
+const { query } = require('../lib/db');
+const { signToken, isAdminUser } = require('../lib/auth');
+const { sendJson, sendError, readJson, handleOptions } = require('../lib/http');
 
 module.exports = async function handler(req, res) {
   if (handleOptions(req, res)) return;

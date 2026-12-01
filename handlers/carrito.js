@@ -1,6 +1,6 @@
-const { query } = require('../../lib/db');
-const { requireAuth } = require('../../lib/auth');
-const { sendJson, sendError, readJson, handleOptions } = require('../../lib/http');
+const { query } = require('../lib/db');
+const { requireAuth } = require('../lib/auth');
+const { sendJson, sendError, readJson, handleOptions } = require('../lib/http');
 
 async function getOrCreateCart(usuarioId) {
   const existing = await query(
