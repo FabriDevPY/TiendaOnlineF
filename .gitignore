@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env
+.env.local
+.env.*.local
+scripts/local-data.json
+*.log
+.DS_Store

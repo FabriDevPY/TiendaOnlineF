@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | NEXUS Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark-base: #08090c;
+            --bg-panel: #0f1219;
+            --bg-field: #161b26;
+            --border-color: #232a3b;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-primary: #f1f5f9;
+            --text-muted: #94a3b8;
+            --radius-base: 10px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark-base);
+            color: var(--text-primary);
+            margin: 0;
+            min-height: 100vh;
+        }
+        .wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+        .top {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+        }
+        .brand { font-weight: 700; letter-spacing: 1px; }
+        a { color: var(--accent-cyan); text-decoration: none; }
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-base);
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
+        h2 { font-size: 1.1rem; margin: 0 0 1rem; }
+        .muted { color: var(--text-muted); font-size: .9rem; }
+        label { font-size: .82rem; color: var(--text-muted); margin-bottom: .25rem; display: block; }
+        .form-control, .form-select {
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+        }
+        .form-control:focus, .form-select:focus {
+            background: var(--bg-field);
+            color: var(--text-primary);
+            border-color: var(--accent-cyan);
+            box-shadow: none;
+        }
+        .btn-main {
+            border: none;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: .65rem 1.1rem;
+        }
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: .45rem .8rem;
+            font-size: .85rem;
+        }
+        .btn-ghost.active, .btn-ghost:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        .feedback { margin-top: .75rem; font-size: .9rem; }
+        .feedback.ok { color: #4ade80; }
+        .feedback.err { color: #ff6b6b; }
+        .order-row {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: .9rem 1rem;
+            margin-bottom: .7rem;
+            display: grid;
+            gap: .55rem;
+        }
+        .order-head {
+            display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; align-items: center;
+        }
+        .badge {
+            display: inline-block; padding: .2rem .55rem; border-radius: 999px;
+            font-size: .75rem; font-weight: 600;
+        }
+        .badge.pendiente { background: #3b2f12; color: #fbbf24; }
+        .badge.enviado { background: #12301f; color: #4ade80; }
+        .order-items { font-size: .85rem; color: var(--text-muted); }
+        .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .check-row { display: flex; align-items: center; gap: .5rem; margin-top: 1.4rem; }
+        .check-row input { width: auto; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <div>
+                <div class="brand">NEXUS · Admin</div>
+                <h1>Panel del administrador</h1>
+                <p class="muted mb-0">Solo disponible para el usuario con id = 1</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn-ghost" href="index.html">← Catálogo</a>
+                <button class="btn-ghost" type="button" id="btnLogout">Cerrar sesión</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Cargar producto</h2>
+            <p class="muted">Campos de la tabla <code>productos</code> + imagen y especificaciones relacionadas.</p>
+            <form id="productForm">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label for="nombre">Nombre *</label>
+                        <input class="form-control" id="nombre" required maxlength="200">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="categoria_id">Categoría *</label>
+                        <select class="form-select" id="categoria_id" required></select>
+                    </div>
+                    <div class="col-12">
+                        <label for="descripcion">Descripción</label>
+                        <textarea class="form-control" id="descripcion" rows="3"></textarea>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="precio">Precio *</label>
+                        <input class="form-control" id="precio" type="number" min="0" step="1" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="precio_antes">Precio antes</label>
+                        <input class="form-control" id="precio_antes" type="number" min="0" step="1">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="stock">Stock</label>
+                        <input class="form-control" id="stock" type="number" min="0" step="1" value="0">
+                    </div>
+                    <div class="col-md-3">
+                        <div class="check-row">
+                            <input type="checkbox" id="activo" checked>
+                            <label for="activo" class="mb-0">Activo</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label for="imagen">URL de imagen *</label>
+                        <input class="form-control" id="imagen" type="url" placeholder="https://..." required>
+                    </div>
+                    <div class="col-12">
+                        <label for="imagenes_extra">Imágenes extra (URLs separadas por coma)</label>
+                        <input class="form-control" id="imagenes_extra" placeholder="https://..., https://...">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="spec_nombre">Especificación (nombre)</label>
+                        <input class="form-control" id="spec_nombre" placeholder="Material">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="spec_valor">Especificación (valor)</label>
+                        <input class="form-control" id="spec_valor" placeholder="Cuero">
+                    </div>
+                </div>
+                <button class="btn-main mt-3" type="submit">Guardar producto</button>
+                <div class="feedback" id="productFeedback"></div>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Pedidos</h2>
+            <div class="filters">
+                <button type="button" class="btn-ghost active" data-estado="pendiente">Pendientes</button>
+                <button type="button" class="btn-ghost" data-estado="enviado">Enviados</button>
+                <button type="button" class="btn-ghost" data-estado="todos">Todos</button>
+            </div>
+            <div id="ordersList" class="muted">Cargando pedidos...</div>
+            <div class="feedback" id="orderFeedback"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!NexusAPI.requireAdmin('login.html', 'index.html')) {
+            // redirect
+        } else {
+            NexusAPI.wireUserMenu({ loginPath: 'login.html' });
+            document.getElementById('btnLogout').addEventListener('click', () => {
+                NexusAPI.clearSession();
+                window.location.href = 'login.html';
+            });
+
+            let filtroEstado = 'pendiente';
+
+            async function loadCategorias() {
+                const data = await NexusAPI.api('/api/categorias');
+                const select = document.getElementById('categoria_id');
+                select.innerHTML = (data.categorias || []).map((c) =>
+                    `<option value="${c.id}">${c.nombre}</option>`
+                ).join('');
+            }
+
+            async function loadPedidos() {
+                const list = document.getElementById('ordersList');
+                list.textContent = 'Cargando...';
+                try {
+                    const data = await NexusAPI.api('/api/admin/pedidos?estado=' + encodeURIComponent(filtroEstado));
+                    const pedidos = data.pedidos || [];
+                    if (!pedidos.length) {
+                        list.innerHTML = '<p class="muted mb-0">No hay pedidos en este filtro.</p>';
+                        return;
+                    }
+                    list.innerHTML = pedidos.map((p) => {
+                        const fecha = p.fecha ? new Date(p.fecha).toLocaleString('es-PY') : '';
+                        const items = (p.items || []).map((i) => `${i.nombre} × ${i.cantidad}`).join(' · ');
+                        const next = p.estado === 'enviado' || p.estado === 'camino' ? 'pendiente' : 'enviado';
+                        const label = next === 'enviado' ? 'Marcar enviado' : 'Marcar pendiente';
+                        return `
+                        <div class="order-row">
+                            <div class="order-head">
+                                <div>
+                                    <strong>${p.id}</strong>
+                                    <span class="badge ${p.estado === 'enviado' || p.estado === 'camino' ? 'enviado' : 'pendiente'}">${p.estado}</span>
+                                    <div class="muted">${fecha} · Cliente: ${p.cliente || p.usuario_id}</div>
+                                </div>
+                                <button type="button" class="btn-ghost btn-estado" data-id="${p.pedido_id}" data-estado="${next}">${label}</button>
+                            </div>
+                            <div class="order-items">${items || 'Sin ítems'}</div>
+                            <div class="muted">Envío: ${p.direccion} · Total: ${NexusAPI.formatoGs((p.subtotal || 0) + (p.envio || 0))}</div>
+                        </div>`;
+                    }).join('');
+
+                    list.querySelectorAll('.btn-estado').forEach((btn) => {
+                        btn.addEventListener('click', async () => {
+                            const fb = document.getElementById('orderFeedback');
+                            try {
+                                await NexusAPI.api('/api/admin/pedidos', {
+                                    method: 'PUT',
+                                    body: JSON.stringify({
+                                        pedido_id: Number(btn.dataset.id),
+                                        estado: btn.dataset.estado
+                                    })
+                                });
+                                fb.className = 'feedback ok';
+                                fb.textContent = 'Estado actualizado.';
+                                loadPedidos();
+                            } catch (err) {
+                                fb.className = 'feedback err';
+                                fb.textContent = err.message || 'No se pudo actualizar';
+                            }
+                        });
+                    });
+                } catch (err) {
+                    list.innerHTML = `<p class="feedback err">${err.message || 'Error al cargar pedidos'}</p>`;
+                }
+            }
+
+            document.querySelectorAll('.filters .btn-ghost').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filters .btn-ghost').forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    filtroEstado = btn.dataset.estado;
+                    loadPedidos();
+                });
+            });
+
+            document.getElementById('productForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const fb = document.getElementById('productFeedback');
+                fb.textContent = '';
+                const imagen = document.getElementById('imagen').value.trim();
+                const extras = document.getElementById('imagenes_extra').value
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                const specNombre = document.getElementById('spec_nombre').value.trim();
+                const specValor = document.getElementById('spec_valor').value.trim();
+                const specs = [];
+                if (specNombre && specValor) specs.push({ nombre: specNombre, valor: specValor });
+
+                const payload = {
+                    nombre: document.getElementById('nombre').value.trim(),
+                    categoria_id: Number(document.getElementById('categoria_id').value),
+                    descripcion: document.getElementById('descripcion').value.trim(),
+                    precio: Number(document.getElementById('precio').value),
+                    precio_antes: document.getElementById('precio_antes').value === ''
+                        ? null
+                        : Number(document.getElementById('precio_antes').value),
+                    stock: Number(document.getElementById('stock').value || 0),
+                    activo: document.getElementById('activo').checked,
+                    imagenes: [imagen, ...extras],
+                    especificaciones: specs
+                };
+
+                try {
+                    const data = await NexusAPI.api('/api/productos', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    fb.className = 'feedback ok';
+                    fb.textContent = 'Producto creado: #' + data.producto.id + ' — ' + data.producto.nombre;
+                    e.target.reset();
+                    document.getElementById('activo').checked = true;
+                    document.getElementById('stock').value = 0;
+                } catch (err) {
+                    fb.className = 'feedback err';
+                    fb.textContent = err.message || 'No se pudo guardar el producto';
+                }
+            });
+
+            (async function init() {
+                try {
+                    await loadCategorias();
+                    await loadPedidos();
+                } catch (err) {
+                    document.getElementById('productFeedback').className = 'feedback err';
+                    document.getElementById('productFeedback').textContent = err.message || 'Error de carga';
+                }
+            })();
+        }
+    </script>
+</body>
+</html>

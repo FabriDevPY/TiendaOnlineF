@@ -1,0 +1,26 @@
+{
+  "name": "nexus-store",
+  "version": "1.0.0",
+  "description": "Tienda de calzado NEXUS — Neon + Vercel",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node scripts/local-server.js",
+    "dev:vercel": "vercel dev",
+    "migrate": "node scripts/migrate-to-neon.js",
+    "passwords": "node scripts/update-plain-passwords.js",
+    "analyze-db": "node scripts/analyze-db.js",
+    "smoke": "node scripts/smoke-test.js",
+    "start": "node scripts/local-server.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "vercel": "^48.0.0"
+  }
+}

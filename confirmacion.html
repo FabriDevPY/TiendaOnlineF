@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Confirmado | NEXUS Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/256/12474/12474011.png">
+
+    <style>
+        :root {
+            --bg-dark-base: #08090c;
+            --bg-panel: #0f1219;
+            --bg-field: #161b26;
+            --border-color: #232a3b;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-primary: #f1f5f9;
+            --text-muted: #94a3b8;
+            --error-bg: #2d1215;
+            --error-border: #5c1d24;
+            --error-text: #ff6b6b;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --radius-base: 10px;
+            --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        * { box-sizing: border-box; }
+
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark-base); color: var(--text-primary); margin: 0; }
+        a { text-decoration: none; }
+        .container { max-width: 1200px; }
+
+        /* ============ HEADER ============ */
+        .header-bar { background: var(--bg-panel); border-bottom: 1px solid var(--border-color); padding: 0.9rem 0; }
+        .top-header { display: flex; align-items: center; justify-content: center; }
+        .brand-row { display: flex; align-items: center; gap: 0.6rem; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 8px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .brand-mark svg { width: 20px; height: 20px; }
+        .brand-name { font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; color: var(--text-primary); }
+
+        /* ============ CONFIRM WRAP ============ */
+        .confirm-wrap { max-width: 640px; margin: 3rem auto; padding: 0 1rem; text-align: center; }
+        .check-circle {
+            width: 88px; height: 88px; margin: 0 auto 1.4rem; border-radius: 50%;
+            background: linear-gradient(135deg, var(--success), #4ade80);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.4rem; color: #fff; box-shadow: 0 16px 34px rgba(22,163,74,.28);
+        }
+        .confirm-wrap h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: .5rem; }
+        .confirm-wrap > p { color: var(--text-muted); font-size: .92rem; margin-bottom: 1.8rem; }
+
+        .order-card { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 18px; padding: 1.6rem; text-align: left; box-shadow: var(--shadow-card); margin-bottom: 1.6rem; }
+        .order-card .order-num { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+        .order-num span { font-size: .72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); display: block; }
+        .order-num strong { font-size: 1.15rem; font-weight: 800; color: var(--text-primary); }
+        .status-badge { font-size: .74rem; font-weight: 700; padding: .35rem .75rem; border-radius: 999px; background: rgba(245,158,11,.15); color: var(--warning); border: 1px solid rgba(245,158,11,.35); }
+
+        .confirm-item { display: flex; align-items: center; gap: .8rem; padding: .6rem 0; border-bottom: 1px solid var(--border-color); font-size: .85rem; }
+        .confirm-item:last-of-type { border-bottom: none; }
+        .confirm-item img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+        .confirm-item .name { flex: 1; font-weight: 600; color: var(--text-primary); }
+
+        .confirm-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.05rem; padding-top: 1rem; margin-top: .6rem; border-top: 1px solid var(--border-color); color: var(--text-primary); }
+        .confirm-address { font-size: .84rem; color: var(--text-muted); margin-top: 1rem; }
+        .confirm-address strong { display: block; color: var(--text-primary); font-size: .82rem; margin-bottom: .15rem; }
+
+        .confirm-actions { display: flex; gap: .8rem; }
+        .btn-primary-confirm { flex: 1; text-align: center; padding: .8rem; border-radius: 10px; font-weight: 700; font-size: .88rem; color: #000; background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan)); box-shadow: 0 10px 22px rgba(0,242,254,.22); }
+        .btn-secondary-confirm { flex: 1; text-align: center; padding: .8rem; border-radius: 10px; font-weight: 700; font-size: .88rem; color: var(--text-primary); background: var(--bg-field); border: 1px solid var(--border-color); }
+        .btn-secondary-confirm:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+        .empty-note { display: none; color: var(--text-muted); font-size: .9rem; }
+        .empty-note a { color: var(--accent-cyan); }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-bar">
+        <div class="container top-header">
+            <a href="index.html" class="brand-row" aria-label="NEXUS Store - Inicio">
+                <div class="brand-mark">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </div>
+                <span class="brand-name">NEXUS</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="confirm-wrap">
+
+        <div id="conConPedido">
+            <div class="check-circle">✓</div>
+            <h1>¡Gracias por tu compra!</h1>
+            <p>Tu pedido fue recibido y ya está siendo procesado.</p>
+
+            <div class="order-card">
+                <div class="order-num">
+                    <div>
+                        <span>Número de pedido</span>
+                        <strong id="numeroPedido">—</strong>
+                    </div>
+                    <span class="status-badge" id="estadoPedido">Preparando</span>
+                </div>
+
+                <div id="itemsPedido"></div>
+
+                <div class="confirm-total">
+                    <span>Total pagado</span>
+                    <span id="totalPedido">₲ 0</span>
+                </div>
+
+                <div class="confirm-address">
+                    <strong>Envío</strong>
+                    <span id="direccionPedido"></span>
+                </div>
+            </div>
+
+            <div class="confirm-actions">
+                <a href="cuenta/mis-pedidos.html" class="btn-primary-confirm">Ver mis pedidos</a>
+                <a href="index.html" class="btn-secondary-confirm">Seguir comprando</a>
+            </div>
+        </div>
+
+        <p class="empty-note" id="sinPedido">No encontramos un pedido reciente. <a href="index.html#catalogo">Volvé al catálogo</a> para hacer una compra.</p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!NexusAPI.requireLogin('login.html')) { /* redirect */ }
+        else {
+            NexusAPI.wireUserMenu({ loginPath: 'login.html', logoutId: 'headerLogoutLink' });
+            const pedido = JSON.parse(sessionStorage.getItem('ultimoPedido') || 'null');
+            const sinPedido = document.getElementById('sinPedido');
+            const conPedido = document.getElementById('conConPedido');
+            if (!pedido) {
+                if (conPedido) conPedido.style.display = 'none';
+                if (sinPedido) sinPedido.style.display = 'block';
+            } else {
+                if (sinPedido) sinPedido.style.display = 'none';
+                const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+                setText('numeroPedido', pedido.id);
+                setText('totalPedido', NexusAPI.formatoGs(pedido.total || ((pedido.subtotal || 0) + (pedido.envio || 0))));
+                setText('estadoPedido', (pedido.estado || 'preparando').charAt(0).toUpperCase() + (pedido.estado || 'preparando').slice(1));
+                const itemsEl = document.getElementById('itemsPedido');
+                if (itemsEl && Array.isArray(pedido.items)) {
+                    itemsEl.innerHTML = pedido.items.map((i) =>
+                        '<div style="display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0;font-size:.9rem;">' +
+                        '<span>' + i.nombre + ' × ' + i.cantidad + '</span>' +
+                        '<strong>' + NexusAPI.formatoGs(i.precio * i.cantidad) + '</strong></div>'
+                    ).join('');
+                }
+                setText('direccionPedido', 'Tu pedido está en preparación. Podés seguirlo en Mis pedidos.');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

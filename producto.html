@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Producto - TiendaOnline</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/256/12474/12474011.png">
+
+    <style>
+        /* Mismas variables de marca que el resto del sitio */
+        :root {
+            --bg-dark-base: #08090c;
+            --bg-panel: #0f1219;
+            --bg-field: #161b26;
+            --border-color: #232a3b;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-primary: #f1f5f9;
+            --text-muted: #94a3b8;
+            --success: #16a34a;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark-base);
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        a {
+            text-decoration: none;
+        }
+        /* ============ HEADER ============ */
+        
+        .header-bar {
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            padding: .9rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        
+        .top-header {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.3rem;
+        }
+        
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+        
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 7px 18px rgba(105, 56, 200, .20);
+        }
+        
+        .brand-mark svg {
+            width: 19px;
+            height: 19px;
+        }
+        
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+        
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            background: #eef2f7;
+            border: none;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .icon-btn:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            background: var(--accent-blue);
+            color: #fff;
+            font-size: .65rem;
+            font-weight: 700;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .back-link {
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .5rem .9rem;
+            border-radius: 999px;
+            background: #eef2f7;
+            transition: all .2s ease;
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+        }
+        /* ============ BREADCRUMB ============ */
+        
+        .breadcrumb-row {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .8rem;
+            color: var(--text-muted);
+            margin: 1.4rem 0 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .breadcrumb-row a {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .breadcrumb-row a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .breadcrumb-row .current {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        /* ============ VISTA DE PRODUCTO ============ */
+        
+        .product-view {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 2rem;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 30px rgba(23, 32, 51, .06);
+            margin-bottom: 1.6rem;
+        }
+        /* Galería */
+        
+        .gallery-main {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #eef2ff;
+            aspect-ratio: 1 / 1;
+        }
+        
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-badges {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            display: flex;
+            gap: .4rem;
+        }
+        
+        .badge-discount {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+            font-size: .72rem;
+            font-weight: 700;
+            padding: .3rem .7rem;
+            border-radius: 999px;
+        }
+        
+        .badge-stock-alert {
+            background: rgba(255, 255, 255, .95);
+            color: #dc2626;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: .3rem .65rem;
+            border-radius: 999px;
+        }
+        
+        .gallery-thumbs {
+            display: flex;
+            gap: .6rem;
+            margin-top: .8rem;
+        }
+        
+        .gallery-thumbs .thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            cursor: pointer;
+            opacity: .7;
+            transition: all .15s ease;
+            flex-shrink: 0;
+        }
+        
+        .gallery-thumbs .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-thumbs .thumb.active {
+            border-color: var(--accent-cyan);
+            opacity: 1;
+        }
+        /* Info del producto */
+        
+        .product-info .cat-tag {
+            display: inline-block;
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--accent-blue);
+            margin-bottom: .5rem;
+        }
+        
+        .product-info h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+            margin-bottom: .5rem;
+        }
+        
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: 1rem;
+            font-size: .84rem;
+        }
+        
+        .stars {
+            color: #f59e0b;
+            letter-spacing: 1px;
+        }
+        
+        .rating-row .reviews-link {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .price-block {
+            display: flex;
+            align-items: baseline;
+            gap: .7rem;
+            margin-bottom: .3rem;
+        }
+        
+        .price-block .now {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        
+        .price-block .before {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+        
+        .price-block .pct {
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--success);
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: .15rem .5rem;
+            border-radius: 999px;
+        }
+        
+        .installments {
+            font-size: .82rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+        }
+        
+        .stock-line {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .84rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 1.3rem;
+        }
+        
+        .stock-line.low {
+            color: #dc2626;
+        }
+        
+        .buy-row {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .qty-control {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .qty-control button {
+            width: 38px;
+            height: 44px;
+            border: none;
+            background: #f7f6fc;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        
+        .qty-control button:hover {
+            background: #ece9f7;
+        }
+        
+        .qty-control span {
+            width: 40px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .btn-add-detail {
+            flex: 1;
+            height: 44px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: .92rem;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            box-shadow: 0 10px 22px rgba(105, 56, 200, .25);
+            cursor: pointer;
+            transition: transform .15s ease;
+        }
+        
+        .btn-add-detail:hover {
+            transform: translateY(-1px);
+        }
+        
+        .buy-feedback {
+            display: none;
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+        
+        .buy-feedback.show {
+            display: block;
+        }
+        
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: .6rem;
+            margin-top: 1.3rem;
+            padding-top: 1.3rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .trust-badges div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: .3rem;
+            font-size: .72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        
+        .trust-badges .ic {
+            font-size: 1.2rem;
+        }
+        /* ============ TABS ============ */
+        
+        .info-tabs {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(23, 32, 51, .06);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .tabs-head {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+        
+        .tabs-head button {
+            flex-shrink: 0;
+            padding: 1rem 1.4rem;
+            font-size: .86rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .tabs-head button.active {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+        
+        .tab-panel {
+            display: none;
+            padding: 1.6rem;
+            font-size: .89rem;
+            color: #4b5563;
+            line-height: 1.7;
+        }
+        
+        .tab-panel.active {
+            display: block;
+        }
+        
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .specs-table tr {
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .specs-table tr:last-child {
+            border-bottom: none;
+        }
+        
+        .specs-table td {
+            padding: .65rem .3rem;
+            font-size: .86rem;
+        }
+        
+        .specs-table td:first-child {
+            color: var(--text-muted);
+            font-weight: 700;
+            width: 40%;
+        }
+        
+        .specs-table td:last-child {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .shipping-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: .8rem;
+        }
+        
+        .shipping-list li {
+            display: flex;
+            gap: .6rem;
+        }
+        /* ============ RELACIONADOS ============ */
+        
+        .related-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin: 0 0 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .related-title::after {
+            content: "";
+            display: block;
+            width: 44px;
+            height: 4px;
+            margin-top: 6px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+        }
+        
+        .product-card {
+            background: var(--bg-panel);
+            border-radius: 16px;
+            border: 1px solid #eceaf4;
+            overflow: hidden;
+            height: 100%;
+            transition: transform .15s ease, box-shadow .15s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 30px rgba(105, 56, 200, .12);
+        }
+        
+        .product-link {
+            display: block;
+            color: inherit;
+        }
+        
+        .product-thumb img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .product-body {
+            padding: .9rem 1rem 1rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        
+        .product-cat {
+            font-size: .68rem;
+            color: var(--accent-blue);
+            font-weight: 800;
+            margin-bottom: .2rem;
+        }
+        
+        .product-name {
+            font-weight: 700;
+            font-size: .88rem;
+            color: var(--text-primary);
+            margin-bottom: .5rem;
+            line-height: 1.3;
+        }
+        
+        .price-row {
+            margin-top: auto;
+            display: flex;
+            align-items: baseline;
+            gap: .4rem;
+        }
+        
+        .price-now {
+            font-weight: 800;
+            font-size: .96rem;
+        }
+        
+        .price-before-sm {
+            font-size: .72rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+        
+        .btn-add {
+            width: 100%;
+            margin-top: .6rem;
+            background: #eef2f7;
+            border: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: .78rem;
+            padding: .5rem;
+            border-radius: 9px;
+        }
+        
+        .btn-add:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+        }
+        
+        .site-footer {
+            margin-top: 2rem;
+            padding: 1.6rem 0;
+            background: #171329;
+            color: rgba(255, 255, 255, .62);
+            font-size: .72rem;
+            text-align: center;
+        }
+        
+        .site-footer strong {
+            color: #fff;
+            font-size: .9rem;
+            display: block;
+            margin-bottom: .2rem;
+        }
+        
+        @media (max-width: 900px) {
+            .product-view {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .trust-badges {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-bar">
+        <div class="container top-header">
+            <a href="index.html" class="brand-row" aria-label="NEXUS Store - Inicio">
+                <div class="brand-mark">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" stroke="white" stroke-width="1.8" stroke-linejoin="round" />
+                        <path d="M3 6H21" stroke="white" stroke-width="1.8" />
+                        <path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10" stroke="white" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span class="brand-name">TiendaOnline</span>
+            </a>
+
+            <div class="header-actions">
+                <a href="cuenta/carrito.html" class="icon-btn" title="Carrito" aria-label="Carrito">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="index.html" class="back-link">← Volver al catálogo</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <nav class="breadcrumb-row" aria-label="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>/</span>
+            <a href="index.html#catalogo" id="breadcrumbCat">Categoría</a>
+            <span>/</span>
+            <span class="current" id="breadcrumbName">Producto</span>
+        </nav>
+
+        <!-- ============ VISTA PRINCIPAL DEL PRODUCTO ============ -->
+        <section class="product-view">
+
+            <div class="product-gallery">
+                <div class="gallery-main">
+                    <div class="gallery-badges" id="galleryBadges"></div>
+                    <img id="mainImage" src="" alt="">
+                </div>
+                <div class="gallery-thumbs" id="galleryThumbs"></div>
+            </div>
+
+            <div class="product-info">
+                <span class="cat-tag" id="infoCategoria">Categoría</span>
+                <h1 id="infoNombre">Nombre del producto</h1>
+
+                <div class="rating-row">
+                    <span class="stars" id="infoStars">★★★★★</span>
+                    <span id="infoRatingNum">4.8</span>
+                    <a href="#reseñas" class="reviews-link" id="infoReviewsCount">(24 reseñas)</a>
+                </div>
+
+                <div class="price-block">
+                    <span class="now" id="infoPrecioAhora">₲ 0</span>
+                    <span class="before" id="infoPrecioAntes"></span>
+                    <span class="pct" id="infoPct" style="display:none;"></span>
+                </div>
+                <div class="installments" id="infoCuotas"></div>
+
+                <div class="stock-line" id="infoStock">✓ En stock, listo para envío</div>
+
+                <div class="buy-row">
+                    <div class="qty-control">
+                        <button type="button" id="qtyMenos">−</button>
+                        <span id="qtyValor">1</span>
+                        <button type="button" id="qtyMas">+</button>
+                    </div>
+                    <button class="btn-add-detail" id="btnAddDetail">Agregar al carrito</button>
+                </div>
+                <div class="buy-feedback" id="buyFeedback">✓ Se agregó al carrito correctamente.</div>
+
+                <div class="trust-badges">
+                    <div><span class="ic">🚚</span>Envío a todo el país</div>
+                    <div><span class="ic">🛡️</span>Garantía de 12 meses</div>
+                    <div><span class="ic">↩️</span>30 días para devolución</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ============ TABS DE INFORMACIÓN ============ -->
+        <section class="info-tabs">
+            <div class="tabs-head">
+                <button class="active" data-tab="descripcion">Descripción</button>
+                <button data-tab="specs">Especificaciones</button>
+                <button data-tab="envio">Envío y devoluciones</button>
+            </div>
+
+            <div class="tab-panel active" id="tab-descripcion"></div>
+
+            <div class="tab-panel" id="tab-specs">
+                <table class="specs-table" id="specsTable"></table>
+            </div>
+
+            <div class="tab-panel" id="tab-envio">
+                <ul class="shipping-list">
+                    <li>🚚 <span>Envío a Asunción y Central en 24 a 48 horas hábiles. Envíos al interior según disponibilidad de transporte, de 3 a 5 días hábiles.</span></li>
+                    <li>🏬 <span>Retiro gratuito en cualquiera de nuestras sucursales (Asunción, San Lorenzo o Luque) en el día.</span></li>
+                    <li>↩️ <span>Devoluciones sin costo dentro de los 30 días posteriores a la compra, siempre que el producto esté en su embalaje original.</span></li>
+                    <li>🛡️ <span>Garantía de fábrica de 12 meses contra defectos, gestionada directamente con nuestro servicio técnico.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ PRODUCTOS RELACIONADOS ============ -->
+        <h2 class="related-title">También te puede interesar</h2>
+        <div class="row g-3 mb-5" id="relatedGrid"></div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <strong>TiendaOnline</strong>
+            © 2026 — Asunción, Paraguay
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!NexusAPI.requireLogin('login.html')) { /* redirect */ }
+        else {
+            NexusAPI.wireUserMenu({ loginPath: 'login.html', logoutId: 'logoutLink' });
+
+            const params = new URLSearchParams(window.location.search);
+            const idProducto = Number(params.get('id')) || 1;
+            let cantidad = 1;
+            let productoActual = null;
+
+            document.getElementById('qtyMas').addEventListener('click', () => {
+                cantidad++;
+                document.getElementById('qtyValor').textContent = cantidad;
+            });
+            document.getElementById('qtyMenos').addEventListener('click', () => {
+                if (cantidad > 1) {
+                    cantidad--;
+                    document.getElementById('qtyValor').textContent = cantidad;
+                }
+            });
+
+            document.querySelectorAll('.tabs-head button').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.tabs-head button').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+                });
+            });
+
+            function renderProducto(producto) {
+                productoActual = producto;
+                document.getElementById('pageTitle').textContent = producto.nombre + ' - NEXUS Store';
+                document.getElementById('breadcrumbCat').textContent = producto.categoria;
+                document.getElementById('breadcrumbName').textContent = producto.nombre;
+                document.getElementById('infoCategoria').textContent = producto.categoria;
+                document.getElementById('infoNombre').textContent = producto.nombre;
+                document.getElementById('infoRatingNum').textContent = Number(producto.rating || 4.5).toFixed(1);
+                document.getElementById('infoReviewsCount').textContent = '(' + (producto.resenas || 0) + ' reseñas)';
+                const estrellasLlenas = Math.round(Number(producto.rating || 4.5));
+                document.getElementById('infoStars').textContent = '★'.repeat(estrellasLlenas) + '☆'.repeat(5 - estrellasLlenas);
+                document.getElementById('infoPrecioAhora').textContent = NexusAPI.formatoGs(producto.precio);
+                if (producto.precio_antes) {
+                    document.getElementById('infoPrecioAntes').textContent = NexusAPI.formatoGs(producto.precio_antes);
+                    const pct = producto.descuento_pct || Math.round((1 - producto.precio / producto.precio_antes) * 100);
+                    const pctEl = document.getElementById('infoPct');
+                    pctEl.textContent = '-' + pct + '%';
+                    pctEl.style.display = 'inline-block';
+                }
+                document.getElementById('infoCuotas').textContent =
+                    'o 6 cuotas de ' + NexusAPI.formatoGs(Math.round(producto.precio / 6)) + ' sin recargo';
+                if (producto.stock_bajo) {
+                    const stockEl = document.getElementById('infoStock');
+                    stockEl.textContent = '⚠ Últimas unidades disponibles';
+                    stockEl.classList.add('low');
+                }
+                const imagenes = producto.imagenes && producto.imagenes.length ? producto.imagenes : [''];
+                const mainImage = document.getElementById('mainImage');
+                mainImage.src = imagenes[0];
+                mainImage.alt = producto.nombre;
+                document.getElementById('galleryThumbs').innerHTML = imagenes.map((src, i) => `
+                    <div class="thumb ${i === 0 ? 'active' : ''}" data-src="${src}">
+                        <img src="${src}" alt="Vista ${i + 1} de ${producto.nombre}">
+                    </div>`).join('');
+                document.querySelectorAll('.thumb').forEach(thumb => {
+                    thumb.addEventListener('click', function () {
+                        document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+                        mainImage.src = this.dataset.src;
+                    });
+                });
+                let badgesHtml = '';
+                if (producto.descuento_pct) badgesHtml += '<span class="badge-discount">-' + producto.descuento_pct + '%</span>';
+                if (producto.stock_bajo) badgesHtml += '<span class="badge-stock-alert">Últimas unidades</span>';
+                document.getElementById('galleryBadges').innerHTML = badgesHtml;
+                document.getElementById('tab-descripcion').textContent = producto.descripcion || '';
+                document.getElementById('specsTable').innerHTML = (producto.specs || [])
+                    .map(([label, valor]) => '<tr><td>' + label + '</td><td>' + valor + '</td></tr>')
+                    .join('');
+
+                const relacionados = producto.relacionados || [];
+                document.getElementById('relatedGrid').innerHTML = relacionados.map((p) => `
+                    <div class="col-6 col-md-3">
+                        <div class="product-card" data-id="${p.id}">
+                            <a href="producto.html?id=${p.id}" class="product-link">
+                                <div class="product-thumb"><img src="${p.imagen || ''}" alt="${p.nombre}"></div>
+                            </a>
+                            <div class="product-body">
+                                <div class="product-cat">${p.categoria}</div>
+                                <a href="producto.html?id=${p.id}" class="product-link">
+                                    <div class="product-name">${p.nombre}</div>
+                                </a>
+                                <div class="price-row">
+                                    <span class="price-now">${NexusAPI.formatoGs(p.precio)}</span>
+                                    ${p.precio_antes ? '<span class="price-before-sm">' + NexusAPI.formatoGs(p.precio_antes) + '</span>' : ''}
+                                </div>
+                                <button type="button" class="btn-add">Agregar al carrito</button>
+                            </div>
+                        </div>
+                    </div>`).join('');
+
+                document.querySelectorAll('#relatedGrid .btn-add').forEach(btn => {
+                    btn.addEventListener('click', async function () {
+                        const id = this.closest('.product-card').dataset.id;
+                        const original = this.textContent;
+                        this.disabled = true;
+                        try {
+                            await NexusAPI.agregarAlCarritoApi(id, 1);
+                            this.textContent = '✓ Agregado';
+                        } catch (err) {
+                            alert(err.message || 'No se pudo agregar');
+                        } finally {
+                            setTimeout(() => {
+                                this.textContent = original;
+                                this.disabled = false;
+                            }, 900);
+                        }
+                    });
+                });
+            }
+
+            document.getElementById('btnAddDetail').addEventListener('click', async function () {
+                if (!productoActual) return;
+                try {
+                    await NexusAPI.agregarAlCarritoApi(productoActual.id, cantidad, {
+                        id: String(productoActual.id),
+                        nombre: productoActual.nombre,
+                        precio: productoActual.precio,
+                        imagen: (productoActual.imagenes || [])[0]
+                    });
+                    const feedback = document.getElementById('buyFeedback');
+                    feedback.classList.add('show');
+                    setTimeout(() => feedback.classList.remove('show'), 2000);
+                } catch (err) {
+                    alert(err.message || 'No se pudo agregar al carrito');
+                }
+            });
+
+            (async function init() {
+                try {
+                    await NexusAPI.syncCarritoDesdeApi();
+                    const data = await NexusAPI.api('/api/productos/' + idProducto);
+                    renderProducto(data.producto);
+                } catch (err) {
+                    document.getElementById('infoNombre').textContent = err.message || 'Producto no encontrado';
+                }
+            })();
+        }
+    </script>
+
+</body>
+
+</html>

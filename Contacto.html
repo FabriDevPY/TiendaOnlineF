@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - TiendaOnline</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/256/12474/12474011.png">
+
+    <style>
+        /* Mismas variables de marca que index.html y login.html, para
+           que todas las páginas se sientan parte del mismo sitio (tema oscuro NEXUS) */
+
+        :root {
+            --bg-dark-base: #08090c;
+            --bg-panel: #0f1219;
+            --bg-field: #161b26;
+            --border-color: #232a3b;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-primary: #f1f5f9;
+            --text-muted: #94a3b8;
+            --error-bg: #2d1215;
+            --error-border: #5c1d24;
+            --error-text: #ff6b6b;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --radius-base: 10px;
+            --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-dark-base);
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ============ HEADER (idéntico al de index.html) ============ */
+
+        .header-bar {
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.9rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .top-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-mark svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .search-wrapper {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            align-items: center;
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.15rem 0.15rem 0.15rem 1rem;
+        }
+
+        .search-icon {
+            color: var(--text-muted);
+            margin-right: 0.5rem;
+        }
+
+        .search-box {
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            padding: 0.5rem 0;
+            outline: none;
+        }
+
+        .search-box::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-button {
+            border: none;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .header-link {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.4rem 0.5rem;
+        }
+
+        .header-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            position: relative;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 48px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            min-width: 190px;
+            padding: 0.5rem;
+        }
+
+        .user-dropdown.show {
+            display: block;
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .user-dropdown a:hover {
+            background: var(--bg-field);
+            color: var(--accent-cyan);
+        }
+
+        .user-dropdown .greet {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            padding: 0.3rem 0.7rem 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 1.4rem;
+            overflow-x: auto;
+            margin-top: 0.9rem;
+            padding-bottom: 0.2rem;
+        }
+
+        .nav-item {
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+        }
+
+        .nav-offers {
+            color: var(--warning);
+        }
+
+        /* ============ VOLVER ============ */
+
+        .page-back-row {
+            margin-top: 1.4rem;
+        }
+
+        .back-link {
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .5rem .9rem;
+            border-radius: 999px;
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            transition: all .2s ease;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            border-color: transparent;
+        }
+
+        /* ============ HERO DE PÁGINA ============ */
+
+        .page-hero {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.12), rgba(0, 242, 254, 0.04)),
+                radial-gradient(circle at top left, rgba(0, 242, 254, 0.18), transparent 55%);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 22px;
+            padding: 2.6rem 2.4rem;
+            margin-top: 1.4rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .page-hero .eyebrow {
+            display: inline-flex;
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(0, 242, 254, .08);
+            border: 1px solid var(--border-color);
+            padding: .4rem .75rem;
+            border-radius: 999px;
+            margin-bottom: .8rem;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            max-width: 520px;
+            margin-bottom: .6rem;
+            background: linear-gradient(180deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-hero p {
+            color: var(--text-muted);
+            max-width: 480px;
+            font-size: .92rem;
+            margin: 0;
+        }
+
+        /* ============ LAYOUT DE CONTACTO ============ */
+
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 1.4rem;
+            margin: 2.2rem 0 3rem;
+            align-items: start;
+        }
+
+        .info-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .info-card h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 1.1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: .8rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+        }
+
+        .contact-item span {
+            display: block;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--text-muted);
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: .9rem;
+            margin: .1rem 0 .1rem;
+            color: var(--text-primary);
+        }
+
+        .contact-item p {
+            margin: 0;
+            font-size: .8rem;
+            color: var(--text-muted);
+        }
+
+        .form-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .form-card h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: .3rem;
+        }
+
+        .form-card .subtitle {
+            color: var(--text-muted);
+            font-size: .85rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: .74rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            margin-bottom: .35rem;
+        }
+
+        .form-control,
+        textarea.form-control {
+            padding: .65rem .9rem;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            font-size: .9rem;
+            background: var(--bg-field);
+            color: var(--text-primary);
+            transition: all .2s ease;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 242, 254, .12);
+            background: var(--bg-field);
+            color: var(--text-primary);
+        }
+
+        .form-control option {
+            background: var(--bg-panel);
+            color: var(--text-primary);
+        }
+
+        .btn-send {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-weight: 700;
+            font-size: .9rem;
+            padding: .75rem;
+            border-radius: 10px;
+            border: none;
+            width: 100%;
+            box-shadow: 0 10px 22px rgba(0, 242, 254, .22);
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 26px rgba(0, 242, 254, .3);
+            color: #000;
+        }
+
+        .form-feedback {
+            display: none;
+            border-radius: 10px;
+            padding: .6rem .85rem;
+            font-size: .82rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-feedback.show {
+            display: block;
+        }
+
+        .form-feedback.error {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid var(--error-border);
+        }
+
+        .form-feedback.success {
+            background: rgba(22, 163, 74, .12);
+            color: #4ade80;
+            border: 1px solid rgba(22, 163, 74, .35);
+        }
+
+        .site-footer {
+            margin-top: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: .8rem;
+            text-align: center;
+        }
+
+        .site-footer strong {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 767px) {
+            .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+            .page-hero {
+                padding: 2rem 1.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header-bar">
+        <div class="container">
+
+            <div class="top-header">
+                <a href="index.html" class="brand-row" aria-label="NEXUS Store - Inicio">
+                    <div class="brand-mark">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <span class="brand-name">NEXUS</span>
+                </a>
+
+                <div class="search-wrapper">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" class="search-box w-100" id="searchInput"
+                        placeholder="¿Qué estás buscando? Ej. zapatillas, mocasines, botas..." aria-label="Buscar productos">
+                    <button class="search-button" id="searchButton" type="button">Buscar</button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="Contacto.html" class="header-link">
+                        <span>☎</span>
+                        <span>Contacto</span>
+                    </a>
+
+                    <a href="sucursales.html" class="header-link">
+                        <span>⌖</span>
+                        <span>Sucursales</span>
+                    </a>
+
+                    <a href="cuenta/carrito.html" class="icon-btn cart-button" id="cartButton" title="Carrito" aria-label="Carrito">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+
+                    <div class="user-menu">
+                        <button class="icon-btn" id="userMenuBtn" aria-label="Cuenta">👤</button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="greet">Hola, <strong id="userGreetName">Usuario</strong></div>
+                            <a href="perfil.html">Mi perfil</a>
+                            <a href="cuenta/mis-pedidos.html">Mis pedidos</a>
+                            <a href="login.html" id="headerLogoutLink">Cerrar sesión</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="main-nav" aria-label="Categorías principales">
+                <a href="index.html#catalogo" class="nav-item" data-category="Todos">Todos</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Urbano">👟 Urbano</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Formal">👞 Formal</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Deportivo">🏃 Deportivo</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Botas">🥾 Botas</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Accesorios">🧴 Accesorios</a>
+                <a href="index.html#ofertas" class="nav-item nav-offers">🔥 Ofertas</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-back-row">
+            <button type="button" class="back-link" onclick="history.back()">← Volver</button>
+        </div>
+
+        <section class="page-hero">
+            <div class="eyebrow">Estamos para ayudarte</div>
+            <h1>Escribinos y te respondemos a la brevedad</h1>
+            <p>Consultas sobre productos, pedidos, garantías o medios de pago — nuestro equipo responde de lunes a sábado.</p>
+        </section>
+
+        <div class="contact-wrap">
+
+            <div class="info-card">
+                <h3>Otras formas de contacto</h3>
+
+                <div class="contact-item">
+                    <div class="contact-icon">✉</div>
+                    <div>
+                        <span>Correo</span>
+                        <strong>ventas@tiendaonline.com</strong>
+                        <p>Respondemos en menos de 24 horas hábiles.</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">☎</div>
+                    <div>
+                        <span>Teléfono / WhatsApp</span>
+                        <strong>+595 21 123-456</strong>
+                        <p>Lunes a sábado, 08:00 a 18:00.</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">⌖</div>
+                    <div>
+                        <span>Sucursales</span>
+                        <strong>Asunción · San Lorenzo · Luque</strong>
+                        <p><a href="sucursales.html" style="color: var(--accent-cyan); font-weight: 600;">Ver direcciones y horarios →</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3>Envianos tu consulta</h3>
+                <p class="subtitle">Completá el formulario y te contactaremos por correo.</p>
+
+                <div class="form-feedback" id="formFeedback"></div>
+
+                <form id="contactForm" novalidate>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre completo</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="correo" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="correo" name="correo" placeholder="nombre@correo.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="asunto" class="form-label">Asunto</label>
+                        <select class="form-control form-select" id="asunto" name="asunto" required>
+                            <option value="" selected disabled>Elegí un motivo</option>
+                            <option value="Consulta de producto">Consulta de producto</option>
+                            <option value="Estado de pedido">Estado de pedido</option>
+                            <option value="Garantía / devolución">Garantía / devolución</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mensaje" class="form-label">Mensaje</label>
+                        <textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="Contanos en qué podemos ayudarte" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-send">Enviar mensaje</button>
+                </form>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <strong>TiendaOnline</strong> © 2026 — Asunción, Paraguay
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!NexusAPI.requireLogin('login.html')) { /* redirect */ }
+        else {
+            NexusAPI.wireUserMenu({ loginPath: 'login.html', logoutId: 'headerLogoutLink' });
+            NexusAPI.syncCarritoDesdeApi();
+
+            const contactForm = document.getElementById('contactForm');
+            const feedback = document.getElementById('formFeedback');
+
+            // No hay tabla de contactos en el esquema original; se valida y confirma al usuario.
+            contactForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const nombre = document.getElementById('nombre').value.trim();
+                const correo = document.getElementById('correo').value.trim();
+                const asunto = document.getElementById('asunto').value;
+                const mensaje = document.getElementById('mensaje').value.trim();
+
+                if (nombre === '' || correo === '' || asunto === '' || mensaje === '') {
+                    feedback.textContent = 'Por favor completá todos los campos antes de enviar.';
+                    feedback.className = 'form-feedback show error';
+                    return;
+                }
+
+                const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+                if (!correoValido) {
+                    feedback.textContent = 'Ingresá un correo electrónico válido.';
+                    feedback.className = 'form-feedback show error';
+                    return;
+                }
+
+                feedback.textContent = '¡Gracias, ' + nombre + '! Recibimos tu mensaje y te responderemos a ' + correo + ' a la brevedad.';
+                feedback.className = 'form-feedback show success';
+                contactForm.reset();
+            });
+        }
+    </script>
+
+</body>
+
+</html>

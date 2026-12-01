@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pedidos - TiendaOnline</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/256/12474/12474011.png">
+    <!-- Este archivo vive en /cuenta, un nivel por debajo de index.html, por eso usa "../" para volver a la raíz -->
+
+    <style>
+        /* Mismas variables de marca que el resto del sitio */
+        
+        :root {
+            --bg-dark-base: #08090c;
+            --bg-panel: #0f1219;
+            --bg-field: #161b26;
+            --border-color: #232a3b;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-primary: #f1f5f9;
+            --text-muted: #94a3b8;
+            --success: #16a34a;
+            --success-bg: #0f2a18;
+            --success-border: #166534;
+            --warning: #f59e0b;
+            --warning-bg: #2a2010;
+            --warning-border: #854d0e;
+            --info: #4facfe;
+            --info-bg: #0f1a2e;
+            --info-border: #1e3a5f;
+            --danger: #ff6b6b;
+            --danger-bg: #2d1215;
+            --danger-border: #5c1d24;
+            --neutral: #94a3b8;
+            --neutral-bg: #161b26;
+            --neutral-border: #232a3b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark-base);
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        a {
+            text-decoration: none;
+        }
+        /* ============ HEADER ============ */
+        
+        .header-bar {
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            padding: .9rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        
+        .top-header {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.3rem;
+        }
+        
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+        
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 7px 18px rgba(105, 56, 200, .20);
+        }
+        
+        .brand-mark svg {
+            width: 19px;
+            height: 19px;
+        }
+        
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+        
+        .back-link {
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .5rem .9rem;
+            border-radius: 999px;
+            background: #eef2f7;
+            transition: all .2s ease;
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+        }
+        /* ============ HERO DE PÁGINA ============ */
+        
+        .page-hero {
+            background: radial-gradient(circle at 10% 15%, #e83e6f 0%, #a44ad8 38%, #5b4aa8 70%, #292343 100%);
+            color: #fff;
+            border-radius: 22px;
+            padding: 2.2rem 2.4rem;
+            margin-top: 1.8rem;
+            box-shadow: 0 22px 55px rgba(123, 47, 247, 0.20);
+        }
+        
+        .page-hero .eyebrow {
+            display: inline-flex;
+            font-size: .78rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .20);
+            padding: .3rem .7rem;
+            border-radius: 999px;
+            margin-bottom: .5rem;
+        }
+        
+        .page-hero h1 {
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: .15rem;
+        }
+        
+        .page-hero p {
+            color: rgba(255, 255, 255, .7);
+            font-size: .86rem;
+            margin: 0;
+        }
+        /* ============ TABS ============ */
+        
+        .account-nav {
+            display: flex;
+            gap: .5rem;
+            margin: 1.6rem 0 1.4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .account-nav a {
+            font-size: .84rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding: .7rem .3rem;
+            border-bottom: 2px solid transparent;
+            margin-right: 1.4rem;
+        }
+        
+        .account-nav a.active {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+        /* ============ RESUMEN (KPIs) ============ */
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: .9rem;
+            margin-bottom: 1.6rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.1rem 1.2rem;
+            box-shadow: 0 8px 22px rgba(23, 32, 51, .05);
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+        
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            color: #fff;
+        }
+        
+        .stat-icon.total {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+        }
+        
+        .stat-icon.camino {
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+        }
+        
+        .stat-icon.entregado {
+            background: linear-gradient(135deg, #16a34a, #4ade80);
+        }
+        
+        .stat-icon.cancelado {
+            background: linear-gradient(135deg, #dc2626, #f87171);
+        }
+        
+        .stat-info span {
+            display: block;
+            font-size: .68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--text-muted);
+        }
+        
+        .stat-info strong {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+        /* ============ FILTROS ============ */
+        
+        .filters-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .8rem;
+            margin-bottom: 1.3rem;
+        }
+        
+        .filter-chips {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-chip {
+            background: var(--bg-panel);
+            border: 1.5px solid #eceaf4;
+            border-radius: 999px;
+            padding: .45rem 1rem;
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all .2s ease;
+            font-family: inherit;
+        }
+        
+        .filter-chip:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+        
+        .filter-chip.active {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 7px 16px rgba(105, 56, 200, .2);
+        }
+        
+        .order-search {
+            border-radius: 999px;
+            border: 1.5px solid #e5e7eb;
+            padding: .5rem 1rem;
+            font-size: .84rem;
+            background: var(--bg-panel);
+            min-width: 230px;
+        }
+        
+        .order-search:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 4px rgba(105, 56, 200, .1);
+        }
+        /* ============ LISTA DE PEDIDOS ============ */
+        
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .order-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(23, 32, 51, .05);
+            overflow: hidden;
+            transition: box-shadow .2s ease;
+        }
+        
+        .order-card:hover {
+            box-shadow: 0 14px 32px rgba(105, 56, 200, .09);
+        }
+        
+        .order-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .9rem;
+            padding: 1.1rem 1.3rem;
+            cursor: pointer;
+        }
+        
+        .order-id-block {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+        }
+        
+        .order-thumbs {
+            display: flex;
+        }
+        
+        .order-thumbs img {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+            margin-left: -12px;
+        }
+        
+        .order-thumbs img:first-child {
+            margin-left: 0;
+        }
+        
+        .order-meta span {
+            display: block;
+            font-size: .68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--text-muted);
+        }
+        
+        .order-meta strong {
+            font-size: .92rem;
+            font-weight: 800;
+        }
+        
+        .order-date {
+            font-size: .78rem;
+            color: var(--text-muted);
+        }
+        
+        .order-right {
+            display: flex;
+            align-items: center;
+            gap: 1.3rem;
+        }
+        
+        .order-total {
+            text-align: right;
+        }
+        
+        .order-total span {
+            display: block;
+            font-size: .68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        
+        .order-total strong {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            font-size: .74rem;
+            font-weight: 700;
+            padding: .35rem .75rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .status-badge.entregado {
+            color: var(--success);
+            background: var(--success-bg);
+            border-color: var(--success-border);
+        }
+        
+        .status-badge.camino {
+            color: var(--info);
+            background: var(--info-bg);
+            border-color: var(--info-border);
+        }
+        
+        .status-badge.preparando {
+            color: var(--warning);
+            background: var(--warning-bg);
+            border-color: var(--warning-border);
+        }
+        
+        .status-badge.cancelado {
+            color: var(--danger);
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+        }
+        
+        .toggle-arrow {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f3f2fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .8rem;
+            color: var(--text-primary);
+            transition: transform .25s ease;
+            flex-shrink: 0;
+        }
+        
+        .order-card.open .toggle-arrow {
+            transform: rotate(180deg);
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+        }
+        /* ---- Panel expandible ---- */
+        
+        .order-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .35s ease;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .order-card.open .order-body {
+            max-height: 900px;
+        }
+        
+        .order-body-inner {
+            padding: 1.3rem;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 1.6rem;
+        }
+        /* Línea de tiempo del envío */
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: .4rem 0 1.5rem;
+        }
+        
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            right: 13px;
+            height: 3px;
+            background: var(--border-color);
+            z-index: 0;
+        }
+        
+        .timeline-fill {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            z-index: 1;
+            transition: width .3s ease;
+        }
+        
+        .timeline-step {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .45rem;
+            flex: 1;
+        }
+        
+        .timeline-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--border-color);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .72rem;
+            font-weight: 800;
+            border: 3px solid #fff;
+        }
+        
+        .timeline-step.done .timeline-dot {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+        }
+        
+        .timeline-step span {
+            font-size: .68rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 80px;
+        }
+        
+        .timeline-step.done span {
+            color: var(--text-primary);
+        }
+        
+        .timeline-step.cancelled-step .timeline-dot {
+            background: linear-gradient(135deg, #dc2626, #f87171);
+            color: #fff;
+        }
+        /* Ítems del pedido */
+        
+        .order-item-row {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            padding: .6rem 0;
+            border-bottom: 1px solid #f5f4fa;
+            font-size: .84rem;
+        }
+        
+        .order-item-row:last-child {
+            border-bottom: none;
+        }
+        
+        .order-item-row img {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .order-item-name {
+            font-weight: 700;
+            margin-bottom: .1rem;
+        }
+        
+        .order-item-qty {
+            color: var(--text-muted);
+            font-size: .76rem;
+        }
+        
+        .order-item-price {
+            margin-left: auto;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        /* Panel lateral de detalle */
+        
+        .order-side h4 {
+            font-size: .78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--text-muted);
+            margin-bottom: .5rem;
+        }
+        
+        .order-side-block {
+            background: #faf9fd;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: .9rem 1rem;
+            margin-bottom: 1rem;
+            font-size: .83rem;
+            color: #4b5563;
+        }
+        
+        .order-side-block strong {
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: .15rem;
+        }
+        
+        .order-totals-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: .83rem;
+            padding: .3rem 0;
+            color: var(--text-muted);
+        }
+        
+        .order-totals-row.grand {
+            border-top: 1px solid var(--border-color);
+            margin-top: .3rem;
+            padding-top: .6rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            font-size: .92rem;
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: .6rem;
+            margin-top: 1rem;
+        }
+        
+        .btn-outline-order {
+            flex: 1;
+            text-align: center;
+            padding: .55rem;
+            border-radius: 10px;
+            border: 1.5px solid #e5e7eb;
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: var(--bg-panel);
+            cursor: pointer;
+            font-family: inherit;
+            transition: all .2s ease;
+        }
+        
+        .btn-outline-order:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        
+        .btn-solid-order {
+            flex: 1;
+            text-align: center;
+            padding: .55rem;
+            border-radius: 10px;
+            border: none;
+            font-size: .78rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 8px 18px rgba(105, 56, 200, .18);
+        }
+        /* ============ ESTADO VACÍO ============ */
+        
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            background: var(--bg-panel);
+            border: 1px dashed #ddd6f0;
+            border-radius: 18px;
+            color: var(--text-muted);
+        }
+        
+        .empty-state.show {
+            display: block;
+        }
+        
+        .empty-state .icon {
+            font-size: 2.4rem;
+            margin-bottom: .6rem;
+        }
+        
+        .empty-state h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: .3rem;
+        }
+        
+        .empty-state p {
+            font-size: .84rem;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state a {
+            display: inline-block;
+            padding: .6rem 1.2rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+            font-weight: 700;
+            font-size: .84rem;
+        }
+        
+        .site-footer {
+            margin-top: 2rem;
+            padding: 1.6rem 0;
+            background: #171329;
+            color: rgba(255, 255, 255, .62);
+            font-size: .72rem;
+            text-align: center;
+        }
+        
+        .site-footer strong {
+            color: #fff;
+            font-size: .9rem;
+            display: block;
+            margin-bottom: .2rem;
+        }
+        
+        @media (max-width: 991px) {
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .order-body-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .page-hero {
+                padding: 1.8rem;
+            }
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .order-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .order-search {
+                width: 100%;
+            }
+            .filters-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-bar">
+        <div class="container top-header">
+            <a href="../index.html" class="brand-row" aria-label="NEXUS Store - Inicio">
+                <div class="brand-mark">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" stroke="white" stroke-width="1.8" stroke-linejoin="round" />
+                        <path d="M3 6H21" stroke="white" stroke-width="1.8" />
+                        <path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10" stroke="white" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span class="brand-name">TiendaOnline</span>
+            </a>
+            <a href="../index.html" class="back-link">← Volver a la tienda</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page-hero">
+            <div class="eyebrow">Mi cuenta</div>
+            <h1 id="saludoNombre">Mis pedidos</h1>
+            <p>Revisá el estado de tus compras, el detalle de cada envío y tu historial completo.</p>
+        </section>
+
+        <nav class="account-nav">
+            <a href="../perfil.html">Mi perfil</a>
+            <a href="mis-pedidos.html" class="active">Mis pedidos</a>
+            <a href="carrito.html">Carrito</a>
+        </nav>
+
+        <!-- ============ RESUMEN ============ -->
+        <div class="stats-row" id="statsRow">
+            <div class="stat-card">
+                <div class="stat-icon total">📦</div>
+                <div class="stat-info"><span>Total de pedidos</span><strong id="statTotal">0</strong></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon camino">🚚</div>
+                <div class="stat-info"><span>En camino</span><strong id="statCamino">0</strong></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon entregado">✅</div>
+                <div class="stat-info"><span>Entregados</span><strong id="statEntregado">0</strong></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon cancelado">✕</div>
+                <div class="stat-info"><span>Cancelados</span><strong id="statCancelado">0</strong></div>
+            </div>
+        </div>
+
+        <!-- ============ FILTROS ============ -->
+        <div class="filters-bar">
+            <div class="filter-chips" id="filterChips">
+                <button class="filter-chip active" data-filter="todos">Todos</button>
+                <button class="filter-chip" data-filter="pendiente">Pendientes</button>
+                <button class="filter-chip" data-filter="enviado">Enviados</button>
+                <button class="filter-chip" data-filter="preparando">Preparando</button>
+                <button class="filter-chip" data-filter="camino">En camino</button>
+                <button class="filter-chip" data-filter="entregado">Entregados</button>
+                <button class="filter-chip" data-filter="cancelado">Cancelados</button>
+            </div>
+            <input type="text" class="order-search" id="orderSearch" placeholder="Buscar por N° de pedido o producto...">
+        </div>
+
+        <!-- ============ LISTA DE PEDIDOS ============ -->
+        <div class="orders-list" id="ordersList"></div>
+
+        <div class="empty-state" id="emptyState">
+            <div class="icon">🛒</div>
+            <h3>No encontramos pedidos con ese filtro</h3>
+            <p>Probá con otro estado o revisá el catálogo para hacer tu próxima compra.</p>
+            <a href="../index.html#catalogo">Ir al catálogo</a>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <strong>TiendaOnline</strong> © 2026 — Asunción, Paraguay
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script>
+        if (!NexusAPI.requireLogin('../login.html')) { /* redirect */ }
+        else {
+            NexusAPI.wireUserMenu({ loginPath: '../login.html', logoutId: 'headerLogoutLink' });
+
+            const ESTADOS = {
+                pendiente: { label: 'Pendiente', badgeClass: 'preparando' },
+                enviado: { label: 'Enviado', badgeClass: 'camino' },
+                preparando: { label: 'Preparando', badgeClass: 'preparando' },
+                camino: { label: 'En camino', badgeClass: 'camino' },
+                entregado: { label: 'Entregado', badgeClass: 'entregado' },
+                cancelado: { label: 'Cancelado', badgeClass: 'cancelado' }
+            };
+            const PASOS_TIMELINE = ['Confirmado', 'Preparando', 'Enviado', 'Entregado'];
+            let pedidos = [];
+            let filtro = 'todos';
+
+            function pasoActual(estado) {
+                if (estado === 'pendiente' || estado === 'preparando') return 1;
+                if (estado === 'enviado' || estado === 'camino') return 2;
+                if (estado === 'entregado') return 3;
+                return 0;
+            }
+
+            function construirTimeline(pedido) {
+                if (pedido.estado === 'cancelado') return '<div class="timeline cancelado">Pedido cancelado</div>';
+                const actual = pasoActual(pedido.estado);
+                return '<div class="timeline">' + PASOS_TIMELINE.map((paso, i) =>
+                    '<div class="timeline-step ' + (i <= actual ? 'done' : '') + '"><span>' + paso + '</span></div>'
+                ).join('') + '</div>';
+            }
+
+            function construirItemsHtml(items) {
+                return (items || []).map(item => `
+                    <div class="order-item">
+                        <img src="${item.img || ''}" alt="">
+                        <div>
+                            <strong>${item.nombre}</strong>
+                            <div>Cant: ${item.cantidad} · ${NexusAPI.formatoGs(item.precio)}</div>
+                        </div>
+                    </div>`).join('');
+            }
+
+            function construirThumbsHtml(items) {
+                return (items || []).slice(0, 4).map(i => '<img src="' + (i.img || '') + '" alt="">').join('');
+            }
+
+            function calcularSubtotal(items) {
+                return (items || []).reduce((a, i) => a + Number(i.precio) * Number(i.cantidad), 0);
+            }
+
+            function construirTarjetaPedido(pedido) {
+                const estado = ESTADOS[pedido.estado] || ESTADOS.preparando;
+                const subtotal = calcularSubtotal(pedido.items);
+                const total = subtotal + Number(pedido.envio || 0);
+                const fecha = pedido.fecha ? new Date(pedido.fecha).toLocaleDateString('es-PY', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+                return `
+                <article class="order-card" data-estado="${pedido.estado}">
+                    <div class="order-head">
+                        <div>
+                            <div class="order-id">${pedido.id}</div>
+                            <div class="order-date">${fecha}</div>
+                        </div>
+                        <span class="badge ${estado.badgeClass}">${estado.label}</span>
+                    </div>
+                    <div class="order-thumbs">${construirThumbsHtml(pedido.items)}</div>
+                    ${construirTimeline(pedido)}
+                    <div class="order-items">${construirItemsHtml(pedido.items)}</div>
+                    <div class="order-meta">
+                        <div><span>Envío</span><strong>${pedido.direccion || '—'}</strong></div>
+                        <div><span>Pago</span><strong>${pedido.metodoPago || '—'}</strong></div>
+                        <div><span>Total</span><strong>${NexusAPI.formatoGs(total)}</strong></div>
+                    </div>
+                </article>`;
+            }
+
+            function renderPedidos() {
+                const term = (document.getElementById('orderSearch').value || '').toLowerCase();
+                const list = pedidos.filter(p => {
+                    const estadoOk = filtro === 'todos' || p.estado === filtro;
+                    const text = (p.id + ' ' + (p.items || []).map(i => i.nombre).join(' ')).toLowerCase();
+                    return estadoOk && (!term || text.includes(term));
+                });
+                const ordersList = document.getElementById('ordersList');
+                const emptyState = document.getElementById('emptyState');
+                if (!list.length) {
+                    ordersList.innerHTML = '';
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                    ordersList.innerHTML = list.map(construirTarjetaPedido).join('');
+                }
+                renderResumen();
+            }
+
+            function renderResumen() {
+                const total = pedidos.length;
+                const activos = pedidos.filter(p => p.estado === 'preparando' || p.estado === 'camino').length;
+                const entregados = pedidos.filter(p => p.estado === 'entregado').length;
+                const elTotal = document.getElementById('statTotal');
+                const elCamino = document.getElementById('statCamino');
+                const elEntregado = document.getElementById('statEntregado');
+                const elCancelado = document.getElementById('statCancelado');
+                if (elTotal) elTotal.textContent = total;
+                if (elCamino) elCamino.textContent = pedidos.filter(p => p.estado === 'camino').length;
+                if (elEntregado) elEntregado.textContent = entregados;
+                if (elCancelado) elCancelado.textContent = pedidos.filter(p => p.estado === 'cancelado').length;
+            }
+
+            document.getElementById('filterChips').addEventListener('click', (e) => {
+                const btn = e.target.closest('.filter-chip');
+                if (!btn) return;
+                document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                filtro = btn.dataset.filter;
+                renderPedidos();
+            });
+            document.getElementById('orderSearch').addEventListener('input', renderPedidos);
+
+            (async function init() {
+                try {
+                    await NexusAPI.syncCarritoDesdeApi();
+                    const data = await NexusAPI.api('/api/pedidos');
+                    pedidos = data.pedidos || [];
+                    renderPedidos();
+                } catch (err) {
+                    document.getElementById('ordersList').innerHTML =
+                        '<div class="empty-state show"><p>' + (err.message || 'Error al cargar pedidos') + '</p></div>';
+                }
+            })();
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil - TiendaOnline</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/256/12474/12474011.png">
+    <!-- Ojo: este archivo vive en /cuenta, un nivel por debajo de index.html,
+         por eso todos los links y el ícono usan "../" para volver a la raíz del sitio -->
+
+    <style>
+        /* Mismas variables de marca que el resto del sitio (tema oscuro NEXUS) */
+
+        :root {
+            --bg-dark-base: #08090c;
+            --bg-panel: #0f1219;
+            --bg-field: #161b26;
+            --border-color: #232a3b;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-primary: #f1f5f9;
+            --text-muted: #94a3b8;
+            --error-bg: #2d1215;
+            --error-border: #5c1d24;
+            --error-text: #ff6b6b;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --radius-base: 10px;
+            --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-dark-base);
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ============ HEADER (idéntico al de index.html) ============ */
+
+        .header-bar {
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.9rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .top-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-mark svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .search-wrapper {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            align-items: center;
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.15rem 0.15rem 0.15rem 1rem;
+        }
+
+        .search-icon {
+            color: var(--text-muted);
+            margin-right: 0.5rem;
+        }
+
+        .search-box {
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            padding: 0.5rem 0;
+            outline: none;
+        }
+
+        .search-box::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-button {
+            border: none;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .header-link {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.4rem 0.5rem;
+        }
+
+        .header-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            position: relative;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 48px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            min-width: 190px;
+            padding: 0.5rem;
+        }
+
+        .user-dropdown.show {
+            display: block;
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .user-dropdown a:hover {
+            background: var(--bg-field);
+            color: var(--accent-cyan);
+        }
+
+        .user-dropdown .greet {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            padding: 0.3rem 0.7rem 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 1.4rem;
+            overflow-x: auto;
+            margin-top: 0.9rem;
+            padding-bottom: 0.2rem;
+        }
+
+        .nav-item {
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+        }
+
+        .nav-offers {
+            color: var(--warning);
+        }
+
+        /* ============ VOLVER ============ */
+
+        .page-back-row {
+            margin-top: 1.4rem;
+        }
+
+        .back-link {
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .5rem .9rem;
+            border-radius: 999px;
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            transition: all .2s ease;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            border-color: transparent;
+        }
+
+        /* ============ HERO DE PÁGINA ============ */
+
+        .page-hero {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.12), rgba(0, 242, 254, 0.04)),
+                radial-gradient(circle at top left, rgba(0, 242, 254, 0.18), transparent 55%);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 22px;
+            padding: 2.2rem 2.4rem;
+            margin-top: 1.4rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            gap: 1.3rem;
+        }
+
+        .avatar-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(0, 242, 254, .12);
+            border: 2px solid rgba(0, 242, 254, .35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            flex-shrink: 0;
+        }
+
+        .page-hero .eyebrow {
+            display: inline-flex;
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(0, 242, 254, .08);
+            border: 1px solid var(--border-color);
+            padding: .3rem .7rem;
+            border-radius: 999px;
+            margin-bottom: .5rem;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: .15rem;
+            background: linear-gradient(180deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-hero p {
+            color: var(--text-muted);
+            font-size: .86rem;
+            margin: 0;
+        }
+
+        /* ============ TABS ============ */
+
+        .account-nav {
+            display: flex;
+            gap: .5rem;
+            margin: 1.6rem 0 1.6rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .account-nav a {
+            font-size: .84rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding: .7rem .3rem;
+            border-bottom: 2px solid transparent;
+            margin-right: 1.4rem;
+        }
+
+        .account-nav a.active {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        /* ============ LAYOUT DE PERFIL ============ */
+
+        .profile-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 1.3rem;
+            margin-bottom: 3rem;
+            align-items: start;
+        }
+
+        .info-card,
+        .form-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .info-card h3,
+        .form-card h3 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin-bottom: .3rem;
+        }
+
+        .info-card .subtitle,
+        .form-card .subtitle {
+            color: var(--text-muted);
+            font-size: .82rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: .65rem 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: .84rem;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row span:first-child {
+            color: var(--text-muted);
+        }
+
+        .summary-row span:last-child {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logout-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 1.2rem;
+            padding: .6rem;
+            border-radius: 10px;
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--error-text);
+            background: var(--error-bg);
+            border: 1px solid var(--error-border);
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 107, 107, .16);
+            color: var(--error-text);
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: .74rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            margin-bottom: .35rem;
+        }
+
+        .form-control {
+            padding: .65rem .9rem;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            font-size: .9rem;
+            background: var(--bg-field);
+            color: var(--text-primary);
+            transition: all .2s ease;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 242, 254, .12);
+            background: var(--bg-field);
+            color: var(--text-primary);
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-weight: 700;
+            font-size: .88rem;
+            padding: .7rem 1.4rem;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 10px 22px rgba(0, 242, 254, .22);
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 26px rgba(0, 242, 254, .3);
+            color: #000;
+        }
+
+        .form-feedback {
+            display: none;
+            border-radius: 10px;
+            padding: .6rem .85rem;
+            font-size: .82rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-feedback.show {
+            display: block;
+        }
+
+        .form-feedback.success {
+            background: rgba(22, 163, 74, .12);
+            color: #4ade80;
+            border: 1px solid rgba(22, 163, 74, .35);
+        }
+
+        .form-feedback.error {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid var(--error-border);
+        }
+
+        .site-footer {
+            margin-top: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: .8rem;
+            text-align: center;
+        }
+
+        .site-footer strong {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 767px) {
+            .profile-wrap {
+                grid-template-columns: 1fr;
+            }
+            .page-hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header-bar">
+        <div class="container">
+
+            <div class="top-header">
+                <a href="index.html" class="brand-row" aria-label="NEXUS Store - Inicio">
+                    <div class="brand-mark">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <span class="brand-name">NEXUS</span>
+                </a>
+
+                <div class="search-wrapper">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" class="search-box w-100" id="searchInput"
+                        placeholder="¿Qué estás buscando? Ej. zapatillas, mocasines, botas..." aria-label="Buscar productos">
+                    <button class="search-button" id="searchButton" type="button">Buscar</button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="Contacto.html" class="header-link">
+                        <span>☎</span>
+                        <span>Contacto</span>
+                    </a>
+
+                    <a href="sucursales.html" class="header-link">
+                        <span>⌖</span>
+                        <span>Sucursales</span>
+                    </a>
+
+                    <a href="cuenta/carrito.html" class="icon-btn cart-button" id="cartButton" title="Carrito" aria-label="Carrito">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+
+                    <div class="user-menu">
+                        <button class="icon-btn" id="userMenuBtn" aria-label="Cuenta">👤</button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="greet">Hola, <strong id="userGreetName">Usuario</strong></div>
+                            <a href="perfil.html">Mi perfil</a>
+                            <a href="cuenta/mis-pedidos.html">Mis pedidos</a>
+                            <a href="login.html" id="headerLogoutLink">Cerrar sesión</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="main-nav" aria-label="Categorías principales">
+                <a href="index.html#catalogo" class="nav-item" data-category="Todos">Todos</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Urbano">👟 Urbano</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Formal">👞 Formal</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Deportivo">🏃 Deportivo</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Botas">🥾 Botas</a>
+                <a href="index.html#catalogo" class="nav-item" data-category="Accesorios">🧴 Accesorios</a>
+                <a href="index.html#ofertas" class="nav-item nav-offers">🔥 Ofertas</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-back-row">
+            <button type="button" class="back-link" onclick="history.back()">← Volver</button>
+        </div>
+
+        <section class="page-hero">
+            <div class="avatar-circle" id="avatarInicial">U</div>
+            <div>
+                <div class="eyebrow">Mi cuenta</div>
+                <h1 id="saludoNombre">Hola, Usuario</h1>
+                <p id="saludoCorreo">Gestioná tus datos personales y de contacto.</p>
+            </div>
+        </section>
+
+        <nav class="account-nav">
+            <a href="perfil.html" class="active">Mi perfil</a>
+            <a href="cuenta/mis-pedidos.html">Mis pedidos</a>
+            <a href="cuenta/carrito.html">Carrito</a>
+        </nav>
+
+        <div class="profile-wrap">
+
+            <div class="info-card">
+                <h3>Resumen de la cuenta</h3>
+                <p class="subtitle">Datos guardados en esta sesión.</p>
+
+                <div class="summary-row">
+                    <span>Usuario</span>
+                    <span id="resumenUsuario">—</span>
+                </div>
+                <div class="summary-row">
+                    <span>Correo</span>
+                    <span id="resumenCorreo">—</span>
+                </div>
+                <div class="summary-row">
+                    <span>Teléfono</span>
+                    <span id="resumenTelefono">—</span>
+                </div>
+                <div class="summary-row">
+                    <span>Productos en el carrito</span>
+                    <span id="resumenCarrito">0</span>
+                </div>
+
+                <a href="login.html" class="logout-btn" id="logoutLink">Cerrar sesión</a>
+            </div>
+
+            <div class="form-card">
+                <h3>Editar información personal</h3>
+                <p class="subtitle">Estos datos se usan para tus pedidos y envíos.</p>
+
+                <div class="form-feedback" id="formFeedback"></div>
+
+                <form id="profileForm" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nombreCompleto" class="form-label">Nombre completo</label>
+                            <input type="text" class="form-control" id="nombreCompleto" name="nombreCompleto" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="correo" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="correo" name="correo" placeholder="nombre@correo.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="telefono" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="0981 123 456">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ciudad" class="form-label">Ciudad</label>
+                            <input type="text" class="form-control" id="ciudad" name="ciudad" placeholder="Asunción">
+                        </div>
+                        <div class="col-12">
+                            <label for="direccion" class="form-label">Dirección de envío</label>
+                            <input type="text" class="form-control" id="direccion" name="direccion" placeholder="Calle, número y referencia">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-save mt-3">Guardar cambios</button>
+                </form>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <strong>TiendaOnline</strong> © 2026 — Asunción, Paraguay
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!NexusAPI.requireLogin('login.html')) { /* redirect */ }
+        else {
+            NexusAPI.wireUserMenu({ loginPath: 'login.html', logoutId: 'headerLogoutLink' });
+
+            (async function init() {
+                try {
+                    await NexusAPI.syncCarritoDesdeApi();
+                    const data = await NexusAPI.api('/api/perfil');
+                    const user = data.user;
+                    const dir = (data.direcciones || [])[0] || {};
+
+                    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+                    setVal('nombreCompleto', user.nombre_completo);
+                    setVal('correo', user.correo);
+                    setVal('telefono', user.telefono);
+                    setVal('direccion', [dir.calle, dir.numero].filter(Boolean).join(' '));
+                    setVal('ciudad', dir.ciudad);
+                    setVal('referencia', dir.referencia);
+
+                    const greet = document.getElementById('perfilNombre') || document.getElementById('userGreetName');
+                    if (greet) greet.textContent = user.nombre_completo;
+                    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || '—'; };
+                    setTxt('resumenCorreo', user.correo);
+                    setTxt('resumenTelefono', user.telefono);
+                    const resumenCarrito = document.getElementById('resumenCarrito');
+                    if (resumenCarrito) {
+                        const count = NexusAPI.obtenerCarritoLocal().reduce((a, i) => a + i.cantidad, 0);
+                        resumenCarrito.textContent = count;
+                    }
+                } catch (err) {
+                    alert(err.message || 'No se pudo cargar el perfil');
+                }
+            })();
+
+            const form = document.getElementById('profileForm') || document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    try {
+                        const payload = {
+                            nombre_completo: document.getElementById('nombreCompleto')?.value?.trim(),
+                            correo: document.getElementById('correo')?.value?.trim(),
+                            telefono: document.getElementById('telefono')?.value?.trim(),
+                            direccion: {
+                                calle: document.getElementById('direccion')?.value?.trim(),
+                                ciudad: document.getElementById('ciudad')?.value?.trim() || 'Asunción',
+                                referencia: document.getElementById('referencia')?.value?.trim()
+                            }
+                        };
+                        const passActual = document.getElementById('passwordActual')?.value;
+                        const passNueva = document.getElementById('passwordNueva')?.value;
+                        if (passActual && passNueva) {
+                            payload.password_actual = passActual;
+                            payload.password_nueva = passNueva;
+                        }
+                        const data = await NexusAPI.api('/api/perfil', {
+                            method: 'PUT',
+                            body: JSON.stringify(payload)
+                        });
+                        NexusAPI.setSession(NexusAPI.getToken(), {
+                            ...NexusAPI.getUser(),
+                            ...data.user
+                        });
+                        alert('Perfil actualizado correctamente');
+                    } catch (err) {
+                        alert(err.message || 'No se pudo guardar');
+                    }
+                });
+            }
+        }
+    </script>
+
+</body>
+
+</html>

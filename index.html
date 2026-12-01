@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<!-- Indica al navegador que use el estándar HTML5 -->
+<html lang="es">
+<!-- Etiqueta raíz; lang="es" define el idioma del contenido -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Codificación de caracteres, para que tildes y ñ se vean bien -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Hace que la página se adapte al ancho del dispositivo -->
+
+    <title>Inicio | NEXUS Store</title>
+    <!-- Texto que aparece en la pestaña del navegador -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Importa el CSS de Bootstrap desde un CDN, para la grilla y componentes base -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Misma fuente que usamos en el login, para mantener consistencia de marca -->
+
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/256/12474/12474011.png">
+    <!-- Icono del head -->
+
+    <style>
+        /* ============ VARIABLES (mismas que el login, para consistencia total) ============ */
+
+        :root {
+            --bg-dark-base: #08090c;
+            --bg-panel: #0f1219;
+            --bg-field: #161b26;
+            --border-color: #232a3b;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-primary: #f1f5f9;
+            --text-muted: #94a3b8;
+            --error-bg: #2d1215;
+            --error-border: #5c1d24;
+            --error-text: #ff6b6b;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --radius-base: 10px;
+            --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* ============ BASE ============ */
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Misma fuente que el login */
+            background-color: var(--bg-dark-base);
+            /* Fondo oscuro, igual que el login */
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        /* ============ HEADER ============ */
+
+        .header-bar {
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.9rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .top-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-mark svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .search-wrapper {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            align-items: center;
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.15rem 0.15rem 0.15rem 1rem;
+        }
+
+        .search-icon {
+            color: var(--text-muted);
+            margin-right: 0.5rem;
+        }
+
+        .search-box {
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            padding: 0.5rem 0;
+            outline: none;
+        }
+
+        .search-box::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-button {
+            border: none;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .header-link {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.4rem 0.5rem;
+        }
+
+        .header-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            position: relative;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 48px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            min-width: 190px;
+            padding: 0.5rem;
+        }
+
+        .user-dropdown.show {
+            display: block;
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .user-dropdown a:hover {
+            background: var(--bg-field);
+            color: var(--accent-cyan);
+        }
+
+        .user-dropdown .greet {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            padding: 0.3rem 0.7rem 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 1.4rem;
+            overflow-x: auto;
+            margin-top: 0.9rem;
+            padding-bottom: 0.2rem;
+        }
+
+        .nav-item {
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+        }
+
+        .nav-offers {
+            color: var(--warning);
+        }
+
+        /* ============ HERO ============ */
+
+        .hero {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.12), rgba(0, 242, 254, 0.04)),
+                radial-gradient(circle at top left, rgba(0, 242, 254, 0.18), transparent 55%);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            border-radius: 16px;
+            padding: 2.6rem 2.4rem;
+            margin-top: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-copy .eyebrow {
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-copy h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            max-width: 460px;
+            margin-bottom: 0.7rem;
+            background: linear-gradient(180deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-copy p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            max-width: 420px;
+            margin-bottom: 1.4rem;
+        }
+
+        .btn-hero {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            display: inline-block;
+            box-shadow: 0 12px 24px rgba(0, 242, 254, 0.18);
+        }
+
+        .hero-figure {
+            flex-shrink: 0;
+            width: 260px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-figure img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ============ CATEGORÍAS ============ */
+
+        .cat-scroll {
+            display: flex;
+            gap: 0.7rem;
+            margin: 1.8rem 0 0.4rem;
+            overflow-x: auto;
+            padding-bottom: 0.4rem;
+        }
+
+        .cat-chip {
+            flex-shrink: 0;
+            background: var(--bg-panel);
+            border: 1.5px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .cat-chip.active {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            border-color: transparent;
+        }
+
+        .cat-chip:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-1px);
+        }
+
+        .cat-chip.active:hover {
+            color: #000;
+        }
+
+        /* ============ CATÁLOGO ============ */
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 48px;
+            height: 4px;
+            margin-top: 7px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+        }
+
+        #searchMessage {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .product-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-base);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-cyan);
+        }
+
+        .product-thumb {
+            position: relative;
+            background: var(--bg-field);
+        }
+
+        .product-thumb img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease, filter 0.35s ease;
+        }
+
+        .product-card:hover .product-thumb img {
+            transform: scale(1.05);
+            filter: saturate(1.08);
+        }
+
+        .badge-discount {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .badge-stock {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--error-bg);
+            border: 1px solid var(--error-border);
+            color: var(--error-text);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.25rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .product-body {
+            padding: 0.95rem 1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-cat {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .price-row {
+            margin-top: auto;
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .price-now {
+            font-weight: 800;
+            font-size: 1.02rem;
+            color: var(--accent-cyan);
+        }
+
+        .price-before {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .btn-add {
+            width: 100%;
+            margin-top: 0.7rem;
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.55rem;
+            border-radius: 9px;
+        }
+
+        .btn-add:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            border-color: transparent;
+        }
+
+        /* ============ INFO CARDS ============ */
+
+        .info-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-base);
+            padding: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-field);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-card span {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .info-card strong {
+            display: block;
+            font-size: 0.95rem;
+            margin: 0.15rem 0 0.3rem;
+        }
+
+        .info-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .info-button {
+            margin-left: auto;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--accent-cyan);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .info-button:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        /* ============ FOOTER ============ */
+
+        .site-footer {
+            margin-top: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .site-footer strong {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header-bar">
+        <div class="container">
+
+            <div class="top-header">
+                <a href="index.html" class="brand-row" aria-label="NEXUS Store - Inicio">
+                    <div class="brand-mark">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <span class="brand-name">NEXUS</span>
+                </a>
+
+                <div class="search-wrapper">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" class="search-box w-100" id="searchInput"
+                        placeholder="¿Qué estás buscando? Ej. zapatillas, mocasines, botas..." aria-label="Buscar productos">
+                    <button class="search-button" id="searchButton" type="button">Buscar</button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="Contacto.html" class="header-link">
+                        <span>☎</span>
+                        <span>Contacto</span>
+                    </a>
+
+                    <a href="sucursales.html" class="header-link">
+                        <span>⌖</span>
+                        <span>Sucursales</span>
+                    </a>
+
+                    <a href="cuenta/carrito.html" class="icon-btn cart-button" id="cartButton" title="Carrito" aria-label="Carrito">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+
+                    <div class="user-menu">
+                        <button class="icon-btn" id="userMenuBtn" aria-label="Cuenta">👤</button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="greet">Hola, <strong id="userGreetName">Usuario</strong></div>
+                            <a href="perfil.html">Mi perfil</a>
+                            <a href="cuenta/mis-pedidos.html">Mis pedidos</a>
+                            <a href="admin.html" id="adminLink" data-admin-only="1" style="display:none;">Panel admin</a>
+                            <a href="login.html" id="logoutLink">Cerrar sesión</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="main-nav" aria-label="Categorías principales">
+                <a href="#catalogo" class="nav-item active" data-category="Todos">Todos</a>
+                <a href="#catalogo" class="nav-item" data-category="Urbano">👟 Urbano</a>
+                <a href="#catalogo" class="nav-item" data-category="Formal">👞 Formal</a>
+                <a href="#catalogo" class="nav-item" data-category="Deportivo">🏃 Deportivo</a>
+                <a href="#catalogo" class="nav-item" data-category="Botas">🥾 Botas</a>
+                <a href="#catalogo" class="nav-item" data-category="Accesorios">🧴 Accesorios</a>
+                <a href="#ofertas" class="nav-item nav-offers">🔥 Ofertas</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ============ HERO ============ -->
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">Nueva colección 2026</div>
+                <h1>Hasta 20% OFF en calzado de hombre con estilo</h1>
+                <p>Envíos a todo Asunción y Central. Cuotas sin recargo con tarjetas seleccionadas.</p>
+                <a href="#catalogo" class="btn-hero">Ver ofertas</a>
+            </div>
+            <div class="hero-figure">
+                <img src="https://images.unsplash.com/photo-1616406432452-07bc5938759d?auto=format&fit=crop&w=900&q=90"
+                    alt="Mocasines de cuero para hombre" loading="eager">
+            </div>
+        </section>
+
+        <!-- ============ CATEGORÍAS ============ -->
+        <div class="cat-scroll">
+            <button class="cat-chip active" type="button" data-category="Todos">Todos</button>
+            <button class="cat-chip" type="button" data-category="Urbano">👟 Urbano</button>
+            <button class="cat-chip" type="button" data-category="Formal">👞 Formal</button>
+            <button class="cat-chip" type="button" data-category="Deportivo">🏃 Deportivo</button>
+            <button class="cat-chip" type="button" data-category="Botas">🥾 Botas</button>
+            <button class="cat-chip" type="button" data-category="Accesorios">🧴 Accesorios</button>
+        </div>
+
+        <!-- ============ CATÁLOGO ============ -->
+        <section id="catalogo" style="margin-top: 1.6rem;">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h2 class="section-title">Catálogo</h2>
+                <span id="searchMessage"></span>
+            </div>
+
+            <div class="row g-3" id="productGrid">
+                <div class="col-12 text-center text-muted py-4" id="catalogLoading">Cargando catálogo...</div>
+            </div>
+        </section>
+
+        <!-- ============ INFO CARDS ============ -->
+        <section class="info-strip">
+            <div class="info-card" id="contacto">
+                <div class="info-icon">☎</div>
+                <div>
+                    <span>Hablemos</span>
+                    <strong>¿Necesitás ayuda?</strong>
+                    <p>Escribinos por WhatsApp o llamanos, estamos para ayudarte.</p>
+                </div>
+                <a href="Contacto.html" class="info-button" id="contactButton">Contactar</a>
+            </div>
+
+            <div class="info-card" id="sucursales">
+                <div class="info-icon">⌖</div>
+                <div>
+                    <span>Encontranos</span>
+                    <strong>Nuestras sucursales</strong>
+                    <p>Asunción · San Lorenzo · Luque · Atención de lunes a sábado.</p>
+                </div>
+                <button class="info-button" id="branchesButton" type="button">Ver sucursales</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="container">
+            <strong>NEXUS Store</strong>
+            <span> · © 2026 — Calzado de hombre con estilo, para cada ocasión.</span>
+            <span> · Asunción, Paraguay</span>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!NexusAPI.requireLogin('login.html')) {
+            // redirect in progress
+        } else {
+            NexusAPI.wireUserMenu({ loginPath: 'login.html', adminPath: 'admin.html' });
+            const adminLink = document.getElementById('adminLink');
+            if (adminLink) adminLink.style.display = NexusAPI.isAdmin() ? '' : 'none';
+
+            const grid = document.getElementById('productGrid');
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            let allProducts = [];
+            let activeCategory = 'Todos';
+
+            function renderProducts(list) {
+                if (!list.length) {
+                    grid.innerHTML = '<div class="col-12 text-center text-muted py-4">No hay productos para mostrar.</div>';
+                    return;
+                }
+
+                grid.innerHTML = list.map((p) => {
+                    const badges = [];
+                    if (p.descuento_pct) badges.push(`<span class="badge-discount">-${p.descuento_pct}%</span>`);
+                    if (p.stock_bajo) badges.push('<span class="badge-stock">Últimas unidades</span>');
+                    const before = p.precio_antes
+                        ? `<span class="price-before">${NexusAPI.formatoGs(p.precio_antes)}</span>`
+                        : '';
+                    return `
+                    <div class="col-6 col-md-4 col-lg-3" data-category="${p.categoria}">
+                        <div class="product-card" data-id="${p.id}">
+                            <a href="producto.html?id=${p.id}" class="product-thumb" style="display:block;color:inherit;">
+                                ${badges.join('')}
+                                <img src="${p.imagen || ''}" alt="${p.nombre}">
+                            </a>
+                            <div class="product-body">
+                                <div class="product-cat">${p.categoria}</div>
+                                <a href="producto.html?id=${p.id}" class="product-name" style="color:inherit;">${p.nombre}</a>
+                                <div class="price-row">
+                                    <span class="price-now">${NexusAPI.formatoGs(p.precio)}</span>
+                                    ${before}
+                                </div>
+                                <button class="btn-add" type="button">Agregar al carrito</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                grid.querySelectorAll('.btn-add').forEach((button) => {
+                    button.addEventListener('click', async function () {
+                        const card = this.closest('.product-card');
+                        const id = card.dataset.id;
+                        const originalText = this.textContent;
+                        this.disabled = true;
+                        try {
+                            await NexusAPI.agregarAlCarritoApi(id, 1, {
+                                id: String(id),
+                                nombre: card.querySelector('.product-name').textContent.trim(),
+                                imagen: card.querySelector('.product-thumb img').src,
+                                precio: Number(card.querySelector('.price-now').textContent.replace(/[^\d]/g, ''))
+                            });
+                            this.textContent = '✓ Agregado';
+                        } catch (err) {
+                            alert(err.message || 'No se pudo agregar al carrito');
+                        } finally {
+                            setTimeout(() => {
+                                this.textContent = originalText;
+                                this.disabled = false;
+                            }, 900);
+                        }
+                    });
+                });
+            }
+
+            function applyFilters() {
+                const term = searchInput.value.trim().toLowerCase();
+                const filtered = allProducts.filter((p) => {
+                    const catOk = activeCategory === 'Todos' || p.categoria === activeCategory;
+                    const text = `${p.nombre} ${p.categoria} ${p.descripcion || ''}`.toLowerCase();
+                    const termOk = !term || text.includes(term);
+                    return catOk && termOk;
+                });
+                renderProducts(filtered);
+
+                const message = document.getElementById('searchMessage');
+                if (term) {
+                    message.textContent = filtered.length
+                        ? `Se encontraron ${filtered.length} producto${filtered.length !== 1 ? 's' : ''} para "${term}".`
+                        : `No encontramos productos para "${term}".`;
+                } else {
+                    message.textContent = `${filtered.length} producto${filtered.length !== 1 ? 's' : ''} disponible${filtered.length !== 1 ? 's' : ''} en ${activeCategory}.`;
+                }
+            }
+
+            function setCategory(category) {
+                activeCategory = category || 'Todos';
+                document.querySelectorAll('.cat-chip').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.category === activeCategory);
+                });
+                document.querySelectorAll('.nav-item[data-category]').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.category === activeCategory);
+                });
+                applyFilters();
+                document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            [...document.querySelectorAll('.cat-chip'), ...document.querySelectorAll('.nav-item[data-category]')].forEach((button) => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    setCategory(this.dataset.category);
+                });
+            });
+
+            searchButton.addEventListener('click', applyFilters);
+            searchInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') applyFilters();
+            });
+
+            document.getElementById('branchesButton').addEventListener('click', function () {
+                window.location.href = 'sucursales.html';
+            });
+
+            (async function init() {
+                try {
+                    await NexusAPI.syncCarritoDesdeApi();
+                    const data = await NexusAPI.api('/api/productos');
+                    allProducts = data.productos || [];
+                    applyFilters();
+                } catch (err) {
+                    grid.innerHTML = `<div class="col-12 text-center py-4" style="color:var(--error-text)">${err.message || 'Error al cargar productos'}</div>`;
+                }
+            })();
+        }
+    </script>
+
+</body>
+
+</html>
